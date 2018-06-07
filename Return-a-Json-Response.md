@@ -1,0 +1,16 @@
+[How to return a Json object from a C# method](https://stackoverflow.com/questions/25145609/how-to-return-a-json-object-from-a-c-sharp-method)
+
+```
+public HttpResponseMessage Get()
+{
+    string userid = UrlUtil.getParam(this, "userid", "");
+    string pwd    = UrlUtil.getParam(this, "pwd", "" );
+
+    string resp = DynAggrClientAPI.openSession(userid, pwd);
+    var jObject = JObject.Parse(resp);
+
+    var response = Request.CreateResponse(HttpStatusCode.OK);
+    response.Content = new StringContent(jObject.ToString(), Encoding.UTF8, "application/json");
+    return response;
+}
+```
