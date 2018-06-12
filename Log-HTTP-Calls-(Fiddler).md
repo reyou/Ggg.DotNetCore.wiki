@@ -1,0 +1,17 @@
+Go to `C:\Windows\System32\drivers\etc\hosts` and add following line;
+
+`127.0.0.1	localhost.yourwebsite.com`
+
+Then in `app.config` or `web.config` include:
+
+```
+ <system.net>
+    <defaultProxy>
+      <proxy proxyaddress="http://localhost.yourwebsite.com:8888" bypassonlocal="false" />
+    </defaultProxy>
+    <connectionManagement>
+      <clear />
+      <add address="*" maxconnection="100" />
+    </connectionManagement>
+  </system.net>
+```
