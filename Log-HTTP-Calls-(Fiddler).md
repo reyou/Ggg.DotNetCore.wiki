@@ -15,3 +15,14 @@ Then in `app.config` or `web.config` include:
     </connectionManagement>
   </system.net>
 ```
+
+```
+ HttpMessageHandler handler = new HttpClientHandler()
+            {
+                Proxy = new WebProxy()
+                {
+                    Address = new Uri("http://localhost.yourwebsite.com:8888")
+                }
+            };
+            HttpClient = new HttpClient(handler);
+```
