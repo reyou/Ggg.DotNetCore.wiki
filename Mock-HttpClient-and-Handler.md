@@ -1,3 +1,8 @@
+MockHttpClient  
+https://gist.github.com/reyou/5a038bb2b219088264bec7180f8b944e
+
+***
+
 [Mocking HttpClient in unit tests](https://stackoverflow.com/questions/36425008/mocking-httpclient-in-unit-tests)
 
 ```
