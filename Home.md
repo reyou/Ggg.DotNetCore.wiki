@@ -1,3 +1,11 @@
+### Dependency Injection
+
+1. **Transient** objects are always different. Note that the transient OperationId value for both the first and second requests are different for both OperationService operations and across requests. **A new instance is provided to each service and request.**
+1. **Scoped** objects are the **same within a request but different across requests**.
+1. **Singleton** objects are the **same for every object and every request** regardless of whether an Operation instance is provided in ConfigureServices.
+
+***
+
 ### URL generation for Pages
 https://docs.microsoft.com/en-us/aspnet/core/razor-pages/?view=aspnetcore-2.1&tabs=visual-studio#url-generation-for-pages
 ```
