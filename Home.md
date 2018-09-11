@@ -46,6 +46,8 @@ public void Configure(IApplicationBuilder app)
 ```
 ### Disposal of services
 
+https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-2.1#disposal-of-services  
+
 The container calls Dispose for the IDisposable types it creates. If an instance is added to the container by user code, it isn't disposed automatically.
 
 ```
