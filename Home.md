@@ -44,3 +44,31 @@ public void Configure(IApplicationBuilder app)
     app.UseMvc();
 }
 ```
+### Disposal of services
+
+The container calls Dispose for the IDisposable types it creates. If an instance is added to the container by user code, it isn't disposed automatically.
+
+```
+// Services that implement IDisposable:
+public class Service1 : IDisposable {}
+public class Service2 : IDisposable {}
+public class Service3 : IDisposable {}
+
+public interface ISomeService {}
+public class SomeServiceImplementation : ISomeService, IDisposable {}
+
+public void ConfigureServices(IServiceCollection services)
+{
+    // The container creates the following instances and disposes them automatically:
+    services.AddScoped<Service1>();
+    services.AddSingleton<Service2>();
+    services.AddSingleton<ISomeService>(sp => new SomeServiceImplementation());
+
+    // The container doesn't create the following instances, so it doesn't dispose of
+    // the instances automatically:
+    services.AddSingleton<Service3>(new Service3());
+    services.AddSingleton(new Service3());
+}
+```
+
+***
