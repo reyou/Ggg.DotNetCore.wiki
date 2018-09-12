@@ -1,3 +1,4 @@
+***
 ### Dependency Injection
 
 1. **Transient** objects are always different. Note that the transient OperationId value for both the first and second requests are different for both OperationService operations and across requests. **A new instance is provided to each service and request.**
@@ -74,3 +75,5 @@ public void ConfigureServices(IServiceCollection services)
 ```
 
 ***
+### Disabling ES Lint  
+![](https://res.cloudinary.com/foodception/image/upload/v1536720447/Ggg.Github/Ggg.DotNetCore/eslint.jpg)
