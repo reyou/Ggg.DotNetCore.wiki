@@ -1,0 +1,12 @@
+# Routing
+https://docs.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-2.1
+
+```
+routes.MapRoute(
+    name: "default",
+    template: "{controller=Home}/{action=Index}/{id?}");
+```
+
+This template matches a URL path like `/Products/Details/17` and   
+extracts the route values `{ controller = Products, action = Details, id = 17 }`. The route values are determined by splitting the URL path into segments and matching each segment with the route parameter name in the route template. Route parameters are named. They're defined by enclosing the parameter name in braces { ... }.
+
