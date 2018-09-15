@@ -19,3 +19,16 @@ routes.MapRoute(
 ```
 
 This template **matches** a URL path like `/Products/Details/17` **but not** `/Products/Details/Apples`. The route parameter definition `{id:int}` defines a route constraint for the id route parameter. 
+
+The following two examples create **equivalent routes**:
+
+```
+routes.MapRoute(
+    name: "default_route",
+    template: "{controller}/{action}/{id?}",
+    defaults: new { controller = "Home", action = "Index" });
+
+routes.MapRoute(
+    name: "default_route",
+    template: "{controller=Home}/{action=Index}/{id?}");
+```
