@@ -1,3 +1,8 @@
+***
+
+### Route templates and their behavior
+
+![](https://res.cloudinary.com/foodception/image/upload/v1537066000/Ggg.Github/Ggg.DotNetCore/route_templates_and_their_behavior.jpg)
 
 ***
 
