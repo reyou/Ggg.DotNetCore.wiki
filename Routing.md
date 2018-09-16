@@ -1,3 +1,4 @@
+
 ***
 
 https://docs.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-2.1
@@ -44,4 +45,18 @@ routes.MapRoute(
 ```
 
 This template matches a URL path like `/Blog/All-About-Routing/Introduction` and extracts the values `{ controller = Blog, action = ReadArticle, article = All-About-Routing/Introduction }`. The default route values for controller and action are produced by the route even though there are no corresponding route parameters in the template. Default values can be specified in the route template. The article route parameter is defined as a **catch-all by the appearance** of an asterisk * before the route parameter name. **Catch-all route parameters** capture the remainder of the URL path and can also match the empty string.
+
+***
+
+### Route constraints and data tokens:
+```
+routes.MapRoute(
+    name: "us_english_products",
+    template: "en-US/Products/{id}",
+    defaults: new { controller = "Products", action = "Details" },
+    constraints: new { id = new IntRouteConstraint() },
+    dataTokens: new { locale = "en-US" });
+```
+This template matches a URL path like `/en-US/Products/5` and extracts the values `{ controller = Products, action = Details, id = 5 }` and the data tokens `{ locale = en-US }`.
+
 ***
