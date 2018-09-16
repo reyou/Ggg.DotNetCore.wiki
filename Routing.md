@@ -5,6 +5,17 @@
 ![](https://res.cloudinary.com/foodception/image/upload/v1537066000/Ggg.Github/Ggg.DotNetCore/route_templates_and_their_behavior.jpg)
 
 ***
+### Reserved routing names
+The following keywords are reserved names and can't be used as route names or parameters:
+
+1. action
+1. area
+1. controller
+1. handler
+1. page
+
+
+***
 
 https://docs.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-2.1
 
