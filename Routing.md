@@ -1,3 +1,5 @@
+***
+
 https://docs.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-2.1
 
 ```
@@ -32,3 +34,14 @@ routes.MapRoute(
     name: "default_route",
     template: "{controller=Home}/{action=Index}/{id?}");
 ```
+***
+The following example demonstrates a few more scenarios:
+```
+routes.MapRoute(
+    name: "blog",
+    template: "Blog/{*article}",
+    defaults: new { controller = "Blog", action = "ReadArticle" });
+```
+
+This template matches a URL path like `/Blog/All-About-Routing/Introduction` and extracts the values `{ controller = Blog, action = ReadArticle, article = All-About-Routing/Introduction }`. The default route values for controller and action are produced by the route even though there are no corresponding route parameters in the template. Default values can be specified in the route template. The article route parameter is defined as a **catch-all by the appearance** of an asterisk * before the route parameter name. **Catch-all route parameters** capture the remainder of the URL path and can also match the empty string.
+***
