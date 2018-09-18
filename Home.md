@@ -77,3 +77,10 @@ public void ConfigureServices(IServiceCollection services)
 ***
 ### Disabling ES Lint  
 ![](https://res.cloudinary.com/foodception/image/upload/v1536720447/Ggg.Github/Ggg.DotNetCore/eslint.jpg)
+
+***
+### PerfView is a CPU and memory performance-analysis tool
+
+https://github.com/Microsoft/perfview
+
+![](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/index/_static/perfview-additional-providers.png?view=aspnetcore-2.1)
