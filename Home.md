@@ -1,4 +1,18 @@
 ***
+### Kestrel
+
+https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/?view=aspnetcore-2.1#kestrel  
+
+Kestrel can be used by itself or with a reverse proxy server, such as IIS, Nginx, or Apache. A reverse proxy server receives HTTP requests from the Internet and forwards them to Kestrel after some preliminary handling.
+
+**IIS, Nginx, and Apache can't be used without Kestrel or a custom server implementation**. ASP.NET Core was designed to run in its own process so that it can behave consistently across platforms. **IIS, Nginx, and Apache dictate their own startup procedure and environment.** To use these server technologies directly, ASP.NET Core would need to adapt to the requirements of each server. **Using a web server implementation, such as Kestrel, ASP.NET Core has control over the startup process and environment when hosted on different server technologies**.
+
+
+![](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/_static/kestrel-to-internet2.png?view=aspnetcore-2.1)
+
+![](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/_static/kestrel-to-internet.png?view=aspnetcore-2.1)
+
+***
 ### Dependency Injection
 
 1. **Transient** objects are always different. Note that the transient OperationId value for both the first and second requests are different for both OperationService operations and across requests. **A new instance is provided to each service and request.**
