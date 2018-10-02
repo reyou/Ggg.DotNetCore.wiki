@@ -98,3 +98,11 @@ public void ConfigureServices(IServiceCollection services)
 https://github.com/Microsoft/perfview
 
 ![](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/index/_static/perfview-additional-providers.png?view=aspnetcore-2.1)
+
+***
+### Update ASP.NET Core
+https://docs.microsoft.com/en-us/aspnet/core/fundamentals/metapackage-app?view=aspnetcore-2.1  
+
+To update ASP.NET Core:  
+* On development machines ad build servers: Download and install the .NET Core SDK.
+* On deployment servers: Download and install the .NET Core runtime.
