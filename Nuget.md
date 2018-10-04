@@ -1,0 +1,1 @@
+* https://github.com/reyou/Ggg.Csharp/wiki/NuGet
