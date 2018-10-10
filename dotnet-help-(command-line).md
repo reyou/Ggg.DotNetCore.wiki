@@ -59,5 +59,17 @@ Additional commands from bundled tools:
 
 Run 'dotnet [command] --help' for more information on a command.
 ```
+### dotnet tool --help
+```
+Usage: dotnet tool [options] [command]
 
+Options:
+  -h, --help   Show command line help.
+
+Commands:
+  install <PACKAGE_ID>     Install a tool for use on the command line.
+  uninstall <PACKAGE_ID>   Uninstall a tool from the current development environment.
+  update <PACKAGE_ID>      Update a tool to the latest stable version.
+  list                     List tools installed in the current development environment.
+```
 ***
