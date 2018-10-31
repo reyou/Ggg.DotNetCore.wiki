@@ -21,3 +21,47 @@ Actors are objects that **do not operate on the same content that changes** (mut
 1. **Locks work locally**, attempts to make them distributed exist, but offer limited potential for scaling out.
 
 ***
+![](https://getakka.net/images/serialized_timeline_invariants.png)
+
+In summary, this is what happens when an actor receives a message:
+
+1. The actor adds the message to the end of a queue.
+1. If the actor was not scheduled for execution, it is marked as ready to execute.
+1. A (hidden) scheduler entity takes the actor and starts executing it.
+1. Actor picks the message from the front of the queue.
+1. Actor modifies internal state, sends messages to other actors.
+1. The actor is unscheduled.
+
+To accomplish this behavior, actors have:
+
+* A Mailbox (the queue where messages end up).
+* A Behavior (the state of the actor, internal variables etc.).
+* Messages (pieces of data representing a signal, similar to method calls and their parameters).
+* An Execution Environment (the machinery that takes actors that have messages to react to and invokes their message handling code).
+* An Address.
+
+Messages are put into so-called Mailboxes of Actors. The Behavior of the actor describes how the actor responds to messages (like sending more messages and/or changing state).   
+**An Execution Environment orchestrates a pool of threads to drive all these actions completely transparently**.
+
+### Top Level Architecture
+
+![](https://getakka.net/images/actor_top_tree.png)
+
+***
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
