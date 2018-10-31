@@ -48,6 +48,15 @@ Messages are put into so-called Mailboxes of Actors. The Behavior of the actor d
 ![](https://getakka.net/images/actor_top_tree.png)
 
 ***
+Stopping an actor can be done by calling `Context.Stop(actorRef)`. **It is considered a bad practice to stop arbitrary actors this way.** The recommended pattern is to call `Context.Stop(self)` inside an actor to stop itself, usually as a response to some user defined stop message or when the actor is done with its job.
+
+The actor API exposes many lifecycle hooks that the actor implementation can override.   
+**The most commonly used are `PreStart()` and `PostStop()`**.
+
+1. `PreStart()` is invoked after the actor has started but before it processes its first message.
+1. `PostStop()` is invoked just before the actor stops. **No messages are processed after this point**.
+
+***
 
 
 
