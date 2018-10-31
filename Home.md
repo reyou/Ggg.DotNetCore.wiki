@@ -106,3 +106,8 @@ https://docs.microsoft.com/en-us/aspnet/core/fundamentals/metapackage-app?view=a
 To update ASP.NET Core:  
 * On development machines ad build servers: Download and install the .NET Core SDK.
 * On deployment servers: Download and install the .NET Core runtime.
+
+***
+### Unit Tests
+https://github.com/reyou/Ggg.Csharp/wiki/Test-Project
+***
