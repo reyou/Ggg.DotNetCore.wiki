@@ -75,6 +75,9 @@ Akka.NET lifts the responsibilities of guarantees to the application itself, i.e
 ***
 We also want to keep the original sender of the request so that our device actor can reply directly. This is possible by using Forward instead of the Tell operator. **The only difference between the two is that Forward keeps the original sender while Tell always sets the sender to be the current actor**. Just like with our device actor, we ensure that we don't respond to wrong group IDs.
 ***
+Typically you use a very lightweight ActorSystem inside ASP.NET applications, and offload heavy-duty work to a seperate Windows Service via Akka.Remote / Akka.Cluster. https://getakka.net/articles/intro/use-case-and-deployment-scenarios.html#aspnet
+***
+
 
 
 
