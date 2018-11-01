@@ -3,6 +3,11 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+Every single actor inside Akka.NET has a unique address – expressed via an ActorUri and ActorPath, like this:
+
+`akka.tcp://<hostname>:<port>@<actor-system-name>/user/{parent}/{child}`
+***
+
 The actor model adopts the philosophy that **everything is an actor**. This is **similar to the everything is an object** philosophy used by some object-oriented programming languages.
 
 An actor is a **computational entity** that, in response to a message it receives, can concurrently:
