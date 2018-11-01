@@ -82,6 +82,9 @@ We also want to keep the original sender of the request so that our device actor
 ***
 Typically you use a very lightweight ActorSystem inside ASP.NET applications, and offload heavy-duty work to a seperate Windows Service via Akka.Remote / Akka.Cluster. https://getakka.net/articles/intro/use-case-and-deployment-scenarios.html#aspnet
 ***
+If App Master shuts down or restarts, all of its child actors shutdown or restart with it – if a child actor dies on its own, it’s up to the App Master to decide what to do next. **This is the essence of how actor supervision works**.
+***
+
 
 
 
