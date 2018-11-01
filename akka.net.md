@@ -57,6 +57,22 @@ The actor API exposes many lifecycle hooks that the actor implementation can ove
 1. `PostStop()` is invoked just before the actor stops. **No messages are processed after this point**.
 
 ***
+These are the rules in Akka.NET for message sends:
+
+At-most-once delivery, i.e. no guaranteed delivery.
+Message ordering is maintained per sender, receiver pair.
+
+When it comes to describing the semantics of a delivery mechanism, there are three basic categories:
+
+1. **At-most-once delivery** means that for each message handed to the mechanism, that message is delivered **zero or one time**; in more casual terms it means that messages may be lost, but never duplicated. The first one is the **cheapest**, highest performance, least implementation overhead because it can be done in a fire-and-forget fashion without keeping the state at the sending end or in the transport mechanism.  
+
+1. **At-least-once delivery** means that for each message handed to the mechanism potentially multiple attempts are made at delivering it, such that at least one succeeds; again, in more casual terms this means that **messages may be duplicated but not lost**. The second one **requires retries to counter transport losses**, which means keeping the state at the sending end and having an acknowledgment mechanism at the receiving end.
+
+1. **Exactly-once delivery** means that for each message handed to the mechanism exactly one delivery is made to the recipient; the **message can neither be lost nor duplicated**. The third is **most expensive**, and has consequently worst performance: in addition to the second, it requires the state to be kept at the receiving end in order to filter out duplicate deliveries.
+
+***
+Akka.NET lifts the responsibilities of guarantees to the application itself, i.e. **you have to implement them yourself**. On the other hand, you are in full control of the guarantees that you want to provide.
+***
 
 
 
