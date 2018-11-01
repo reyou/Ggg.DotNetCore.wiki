@@ -73,7 +73,8 @@ When it comes to describing the semantics of a delivery mechanism, there are thr
 ***
 Akka.NET lifts the responsibilities of guarantees to the application itself, i.e. **you have to implement them yourself**. On the other hand, you are in full control of the guarantees that you want to provide.
 ***
-
+We also want to keep the original sender of the request so that our device actor can reply directly. This is possible by using Forward instead of the Tell operator. **The only difference between the two is that Forward keeps the original sender while Tell always sets the sender to be the current actor**. Just like with our device actor, we ensure that we don't respond to wrong group IDs.
+***
 
 
 
