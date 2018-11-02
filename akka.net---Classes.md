@@ -1,7 +1,22 @@
 
 ***
 https://getakka.net/api/index.html
-
+***
+### Class Backoff​Options
+#### WithDefaultStoppingStrategy()
+Returns a new Backoff​Options with a default Stopping​Strategy. 
+The default supervisor strategy is used as fallback for throwables not handled by 
+Stopping​Strategy.
+```
+ BackoffOptions backoffOptions = Backoff.OnStop(
+                    childProps: childProps,
+                    childName: "myEcho",
+                    minBackoff: TimeSpan.FromSeconds(3),
+                    maxBackoff: TimeSpan.FromSeconds(30),
+                    randomFactor: 0.2)
+                .WithManualReset() // the child must send BackoffSupervisor.Reset to its parent
+                .WithDefaultStoppingStrategy();
+```
 ***
 ### Class Backoff​Supervisor
 Actor used to supervise actors with ability to restart them after back-off timeout occurred. It's designed for cases when i.e. persistent actor stops due to journal unavailability or failure. **In this case it is better to wait before restart**.
