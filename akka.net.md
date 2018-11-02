@@ -2,7 +2,13 @@
 ***
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
+
 ***
+### Concurrency vs. Parallelism
+![](https://getakka.net/images/concurrency.png)
+![](https://getakka.net/images/parallelism.png)
+***
+
 Every single actor inside Akka.NET has a unique address – expressed via an ActorUri and ActorPath, like this:
 
 `akka.tcp://<hostname>:<port>@<actor-system-name>/user/{parent}/{child}`
