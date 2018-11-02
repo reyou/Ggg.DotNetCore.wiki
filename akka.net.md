@@ -104,8 +104,15 @@ One noteworthy aspect is that actors have an explicit lifecycle, they are not au
 ![](https://getakka.net/images/actor.png)
  
 ***
+But the most important aspect is that **it is not possible to look inside an actor and get hold of its state from the outside**, unless the actor unwisely publishes this information itself.
 
+Instead of having to synchronize access using locks you can just write your actor code without worrying about concurrency at all.
+***
+### The Top-Level Supervisors
 
+![](https://getakka.net/images/TopLevelSupervisors.png)
+
+***
 
 
 
