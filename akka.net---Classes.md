@@ -3,6 +3,31 @@
 https://getakka.net/api/index.html
 ***
 ### Class Backoff​Options
+#### WithSupervisorStrategy(OneForOneStrategy)
+The Supervisor​Strategy that the back-off supervisor will use. 
+The default supervisor strategy is used as fallback if the specified SupervisorStrategy 
+(its decider) does not explicitly handle an exception
+```
+  public void OnStopWithSupervisorStrategyExample()
+        {
+            Props childProps = Props.Create<EchoActor>();
+            BackoffOptions backoffOptions = Backoff.OnStop(
+                    childProps,
+                    childName: "myEcho",
+                    minBackoff: TimeSpan.FromSeconds(3),
+                    maxBackoff: TimeSpan.FromSeconds(30),
+                    randomFactor: 0.2)
+                .WithAutoReset(TimeSpan.FromSeconds(10))
+                .WithSupervisorStrategy(new OneForOneStrategy(exception =>
+                {
+                    if (exception is HttpRequestException)
+                        return Directive.Restart;
+                    return Directive.Escalate;
+                }));
+            Props supervisor = BackoffSupervisor.Props(backoffOptions);
+            IActorRef actorRef = Sys.ActorOf(supervisor, "echoSupervisor");
+        }
+```
 #### WithDefaultStoppingStrategy()
 Returns a new Backoff​Options with a default Stopping​Strategy. 
 The default supervisor strategy is used as fallback for throwables not handled by 
