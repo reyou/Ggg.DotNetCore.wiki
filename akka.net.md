@@ -3,6 +3,15 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+There are several special types of actor references which behave 
+like local actor references for all practical purposes:
+1. **PromiseActorRef** is the special representation of a Task for the purpose of being completed by the response from an actor. **ICanTell.Ask** creates this actor reference.
+1. **DeadLetterActorRef** is the default implementation of the dead letters service to which Akka routes all messages whose **destinations are shut down or non-existent**.
+1. **EmptyLocalActorRef** is what Akka returns when looking up a **non-existent local actor path**: it is equivalent to a DeadLetterActorRef, but it retains its path so that Akka can send it over the network and compare it to other existing actor references for that path, some of which might have been obtained before the actor died.
+***
+### Actor References, Paths and Addresses
+![](https://getakka.net/images/ActorPath.png)
+***
 ### Actor Best Practices
 https://getakka.net/articles/concepts/actor-systems.html#actor-best-practices  
 1. Actors should be like **nice co-workers**: do their job efficiently without bothering everyone else needlessly and avoid hogging resources. Translated to programming this means to process events and generate responses (or more requests) in an **event-driven manner**. Actors **should not block** (i.e. passively wait while occupying a Thread) on some external entity—which might be a lock, a network socket, etc.—unless it is unavoidable; in the latter case see below.
@@ -115,17 +124,3 @@ Instead of having to synchronize access using locks you can just write your acto
 ***
 Lifecycle Monitoring in Akka.NET is usually referred to as **DeathWatch**.
 ***
-
-
-
-
-
-
-
-
-
-
-
-
-
-
