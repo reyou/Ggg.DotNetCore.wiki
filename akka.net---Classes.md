@@ -2,6 +2,20 @@
 ***
 https://getakka.net/api/index.html
 ***
+### Class Actor​System
+An actor system is a hierarchical group of actors which share common configuration, e.g. **dispatchers, deployments, remote capabilities and addresses**. It is also the **entry point for creating or looking up actors**. There are several possibilities for creating actors (see Props for details on props):
+
+```
+system.ActorOf(props, "name");
+system.ActorOf(props);
+system.ActorOf(Props.Create(typeof(MyActor)), "name");
+system.ActorOf(Props.Create(() => new MyActor(arg1, arg2), "name");
+```
+
+Where no name is given explicitly, one will be automatically generated.
+**Important Notice**: This class is not meant to be extended by user code.
+
+***
 ### Class Backoff​Options
 #### WithSupervisorStrategy(OneForOneStrategy)
 The Supervisor​Strategy that the back-off supervisor will use. 
