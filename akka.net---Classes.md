@@ -11,7 +11,12 @@ system.ActorOf(props);
 system.ActorOf(Props.Create(typeof(MyActor)), "name");
 system.ActorOf(Props.Create(() => new MyActor(arg1, arg2), "name");
 ```
-
+```
+using (ActorSystem system = ActorSystem.Create("iot-system")){
+      IActorRef supervisor = system.ActorOf(Props.Create<IotSupervisor>(), "iot-supervisor");
+      TestUtilities.WriteLine("IotApp Init supervisor: " + supervisor);
+ }
+```
 Where no name is given explicitly, one will be automatically generated.
 **Important Notice**: This class is not meant to be extended by user code.
 
