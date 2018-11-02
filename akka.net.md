@@ -113,6 +113,8 @@ Instead of having to synchronize access using locks you can just write your acto
 ![](https://getakka.net/images/TopLevelSupervisors.png)
 
 ***
+Lifecycle Monitoring in Akka.NET is usually referred to as **DeathWatch**.
+***
 
 
 
