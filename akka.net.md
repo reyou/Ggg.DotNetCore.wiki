@@ -2,7 +2,6 @@
 ***
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
-
 ***
 ### Actor Best Practices
 https://getakka.net/articles/concepts/actor-systems.html#actor-best-practices  
@@ -100,8 +99,11 @@ Typically you use a very lightweight ActorSystem inside ASP.NET applications, an
 ***
 If App Master shuts down or restarts, all of its child actors shutdown or restart with it – if a child actor dies on its own, it’s up to the App Master to decide what to do next. **This is the essence of how actor supervision works**.
 ***
+One noteworthy aspect is that actors have an explicit lifecycle, they are not automatically destroyed when no longer referenced; after having created one, **it is your responsibility to make sure that it will eventually be terminated as well**—which also gives you control over how resources are released When an Actor Terminates.  
 
-
+![](https://getakka.net/images/actor.png)
+ 
+***
 
 
 
