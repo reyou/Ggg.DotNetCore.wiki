@@ -6,7 +6,9 @@ https://getakka.net/api/index.html
 #### WithDefaultStoppingStrategy()
 Returns a new Backoff​Options with a default Stopping​Strategy. 
 The default supervisor strategy is used as fallback for throwables not handled by 
-Stopping​Strategy.
+Stopping​Strategy.  
+
+The below code sets up a back-off supervisor that requires the child actor to send a **Akka.Pattern.BackoffSupervisor.Reset** message to its parent when a message is successfully processed, resetting the back-off. It also uses a **default stopping strategy**, any exception will cause the child to stop.
 ```
  BackoffOptions backoffOptions = Backoff.OnStop(
                     childProps: childProps,
