@@ -6,7 +6,10 @@ https://getakka.net/api/index.html
 #### WithSupervisorStrategy(OneForOneStrategy)
 The Supervisor​Strategy that the back-off supervisor will use. 
 The default supervisor strategy is used as fallback if the specified SupervisorStrategy 
-(its decider) does not explicitly handle an exception
+(its decider) does not explicitly handle an exception.  
+
+The below code sets up a back-off supervisor that restarts the child after back-off if HttpRequestException is thrown, any other exception will be escalated. The back-off is automatically reset if the child does not throw any errors within 10 seconds.
+
 ```
   public void OnStopWithSupervisorStrategyExample()
         {
