@@ -2,6 +2,28 @@
 ***
 https://getakka.net/api/index.html
 ***
+### Interface IActor​Ref
+An actor reference. Acts as a handle to an actor. 
+Used to send messages to an actor, whether an actor is local or remote. 
+If you receive a reference to an actor, **that actor is guaranteed to have existed at some point in the past**. 
+However, an actor **can always be terminated in the future**.
+
+If you want to be notified about an actor terminating, call on this actor and you'll receive a 
+Terminated message when the actor dies or if it is already dead.
+
+#### Forward(IActorRef, Object)
+Forwards the message using the current Sender.
+
+```
+TestUtilities.WriteLine("DeviceGroup.OnReceive() deviceNotFound: " + message);
+Props props = Device.Props(trackMsg.GroupId, trackMsg.DeviceId);
+IActorRef deviceActor = Context.ActorOf(props, $"device-{trackMsg.DeviceId}");
+_deviceIdToActor.Add(trackMsg.DeviceId, deviceActor);
+TestUtilities.WriteLine("DeviceGroup.OnReceive() deviceCreated: " + deviceActor);
+deviceActor.Forward(trackMsg);
+```
+
+***
 ### Class Actor​System
 An actor system is a hierarchical group of actors which share common configuration, e.g. **dispatchers, deployments, remote capabilities and addresses**. It is also the **entry point for creating or looking up actors**. There are several possibilities for creating actors (see Props for details on props):
 
