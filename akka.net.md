@@ -3,6 +3,24 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Top-Level Scopes for Actor Paths
+At the root of the path hierarchy resides the root guardian above which all other actors are found; its name is "/". The next level consists of the following:
+
+1. **"/user"** is the guardian actor for all user-created top-level actors; actors created using ActorSystem.ActorOf are found below this one.
+1. **"/system"** is the guardian actor for all system-created top-level actors, e.g. logging listeners or actors automatically deployed by configuration at the start of the actor system.
+1. **"/deadLetters"** is the dead letter actor, which is where all messages sent to stopped or non-existing actors are re-routed (on a best-effort basis: messages may be lost even within the local CLR).
+1. **"/temp"** is the guardian for all short-lived system-created actors, e.g. those which are used in the implementation of ActorRef.ask.
+1. **"/remote"** is an artificial path below which all actors reside whose supervisors are remote actor references The need to structure the name space for actors like this arises from a central and very simple design goal: everything in the hierarchy is an actor, and all actors function in the same way. Hence you can not only look up the actors you created, you can also look up the system guardian and send it a message (which it will dutifully discard in this case). This powerful principle means that there are no quirks to remember, it makes the whole system more uniform and consistent.
+
+***
+### The Interplay with Remote Deployment
+https://getakka.net/articles/concepts/addressing.html#the-interplay-with-remote-deployment  
+![](https://getakka.net/images/RemoteDeployment.png)
+***
+**ActorOf** only ever creates a new actor, and it creates it as a direct child of the context on which this method is invoked (which may be any actor or actor system).  
+**ActorSelection** only ever looks up existing actors when messages are delivered, i.e. does not create actors, or verify existence of actors when the selection is created.
+
+***
 ### Absolute vs. Relative Paths
 You can for example send a message to a specific sibling:
 
