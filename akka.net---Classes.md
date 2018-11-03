@@ -2,6 +2,9 @@
 ***
 https://getakka.net/api/index.html
 ***
+### Class Actor​Selection
+This class represents a logical view of a section of an Actor​System tree of actors that allows for **broadcasting of messages** to that section.
+***
 ### Interface IActor​Ref
 An actor reference. Acts as a handle to an actor. 
 Used to send messages to an actor, whether an actor is local or remote. 
