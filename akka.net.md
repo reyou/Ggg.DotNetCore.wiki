@@ -3,6 +3,26 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Absolute vs. Relative Paths
+You can for example send a message to a specific sibling:
+
+```
+Context.ActorSelection("../brother").Tell(msg);
+```
+Absolute paths may of course also be looked up on context in the usual way, i.e.
+```
+Context.ActorSelection("/user/serviceA").Tell(msg);
+```
+will work as expected.
+
+### Actor Path Anchors
+```
+"akka://my-sys/user/service-a/worker1"                   // purely local
+"akka.tcp://my-sys@host.example.com:5678/user/service-b" // remote
+```
+Here, akka.tcp is the default remote transport; other transports are pluggable. A remote host using UDP would be accessible by using akka.udp. The interpretation of the host and port part (i.e.serv.example.com:5678 in the example) depends on the transport mechanism used, but it must abide by the URI structural rules.
+
+***
 There are several special types of actor references which behave 
 like local actor references for all practical purposes:
 1. **PromiseActorRef** is the special representation of a Task for the purpose of being completed by the response from an actor. **ICanTell.Ask** creates this actor reference.
