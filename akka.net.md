@@ -15,6 +15,11 @@ Context.ActorSelection("/user/serviceA").Tell(msg);
 ```
 will work as expected.
 
+```
+Context.ActorSelection("../*").Tell(msg);
+```
+will send msg to all siblings including the current actor.
+
 ### Actor Path Anchors
 ```
 "akka://my-sys/user/service-a/worker1"                   // purely local
