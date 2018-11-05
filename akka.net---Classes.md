@@ -2,6 +2,12 @@
 ***
 https://getakka.net/api/index.html
 ***
+### Context.Watch
+https://getakka.net/articles/actors/receive-actor-api.html#lifecycle-monitoring-aka-deathwatch  
+
+In order to be notified when another actor terminates (i.e. **stops permanently, not temporary failure and restart**), an actor may register itself for reception of the Terminated message dispatched by the other actor upon termination (see Stopping Actors). This service is provided by the DeathWatch component of the actor system.
+
+***
 ### Class Actor​Selection
 This class represents a logical view of a section of an Actor​System tree of actors that allows for **broadcasting of messages** to that section.
 ***
