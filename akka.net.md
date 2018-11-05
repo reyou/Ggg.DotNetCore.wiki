@@ -3,6 +3,11 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+
+### Actor Lifecycle
+![](https://getakka.net/images/actor_lifecycle.png)
+***
+
 ### Recommended Practices
 https://getakka.net/articles/actors/receive-actor-api.html#recommended-practices  
 
