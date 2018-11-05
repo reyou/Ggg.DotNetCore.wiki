@@ -10,7 +10,9 @@ It is a good idea to provide **static factory methods on the ReceiveActor** whic
 
 Another good practice is to declare local messages (messages that are sent in process) within the Actor, which makes it easier to know what messages are generally being sent over the wire vs in process.:
 
+The name parameter is optional, but **you should preferably name your actors**, since that is used in log messages and for identifying actors. The name must not be empty or start with $$, but it may contain URL encoded characters (eg. %20 for a blank space). If the **given name is already in use by another child to the same parent an InvalidActorNameException is thrown**.
 
+Actors are **automatically started asynchronously** when created.
 ***
 
 ### What Should I Use Dead Letters For?
