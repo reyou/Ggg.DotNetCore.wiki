@@ -11,6 +11,8 @@
 ### Recommended Practices
 https://getakka.net/articles/actors/receive-actor-api.html#recommended-practices  
 
+**It is always preferable to communicate with other Actors using their IActorRef instead of relying upon ActorSelection**. Exceptions are: sending messages using the At-Least-Once Delivery facility, initiating first contact with a remote system. In all other cases ActorRefs can be provided during Actor creation or initialization, passing them from parent to child or introducing Actors by sending their ActorRefs to other Actors within messages.
+
 It is a good idea to provide **static factory methods on the ReceiveActor** which help keeping the creation of suitable Props as close to the actor definition as possible.  
 
 Another good practice is to declare local messages (messages that are sent in process) within the Actor, which makes it easier to know what messages are generally being sent over the wire vs in process.:
