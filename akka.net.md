@@ -3,6 +3,15 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Send messages
+Messages are sent to an Actor through one of the following methods.
+
+1. **Tell()** means **fire-and-forget**, e.g. send a message asynchronously and return immediately.
+1. **Ask()** sends a message asynchronously and returns a **Future** representing a possible reply.
+
+There are **performance implications** of using Ask since something needs to keep track of when it times out, there needs to be something that bridges a Task into an IActorRef and it also needs to be reachable through remoting. 
+So always **prefer Tell for performance**, and only **Ask if you must**.
+***
 
 ### Actor Lifecycle
 ![](https://getakka.net/images/actor_lifecycle.png)
@@ -12,6 +21,14 @@
 https://getakka.net/articles/actors/receive-actor-api.html#recommended-practices  
 
 **It is always preferable to communicate with other Actors using their IActorRef instead of relying upon ActorSelection**. Exceptions are: sending messages using the At-Least-Once Delivery facility, initiating first contact with a remote system. In all other cases ActorRefs can be provided during Actor creation or initialization, passing them from parent to child or introducing Actors by sending their ActorRefs to other Actors within messages.
+
+```
+// will look all children to serviceB with names starting with worker
+Context.ActorSelection("/user/serviceB/worker*");
+
+// will look up all siblings beneath same supervisor
+Context.ActorSelection("../*");
+```
 
 It is a good idea to provide **static factory methods on the ReceiveActor** which help keeping the creation of suitable Props as close to the actor definition as possible.  
 
