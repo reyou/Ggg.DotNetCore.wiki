@@ -3,6 +3,27 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Recommended Practices
+https://getakka.net/articles/actors/receive-actor-api.html#recommended-practices  
+
+It is a good idea to provide **static factory methods on the ReceiveActor** which help keeping the creation of suitable Props as close to the actor definition as possible.  
+
+Another good practice is to declare local messages (messages that are sent in process) within the Actor, which makes it easier to know what messages are generally being sent over the wire vs in process.:
+
+
+***
+
+### What Should I Use Dead Letters For?
+**The main use of this facility is for debugging**, especially if an actor send does not arrive consistently (where usually inspecting the dead letters will tell you that the sender or recipient was set wrong somewhere along the way). In order to be useful for this purpose it is **good practice to avoid sending to DeadLetters where possible**, i.e. run your application with a suitable dead letter logger (see more below) from time to time and clean up the log output. This exercise—like all else—requires judicious (good judgment or sound thinking) application of common sense: it may well be that avoiding to send to a terminated actor complicates the sender's code more than is gained in debug output clarity.
+***
+
+### Peer-to-Peer vs. Client-Server
+
+Akka.NET Remoting is a communication module for connecting actor systems in a peer-to-peer fashion, and it is the foundation for Akka Clustering. The design of remoting is driven by two (related) design decisions:
+
+Communication between involved systems is symmetric: **if a system A can connect to a system B then system B must also be able to connect to system A independently**. The role of the communicating systems are symmetric in regards to connection patterns: there is no system that only accepts connections, and there is no system that only initiates connections. The consequence of these decisions is that it is not possible to safely create pure client-server setups with predefined roles (violates assumption 2). **For client-server setups it is better to use Akka I/O**.
+***
+
 ### Top-Level Scopes for Actor Paths
 At the root of the path hierarchy resides the root guardian above which all other actors are found; its name is "/". The next level consists of the following:
 
@@ -131,7 +152,7 @@ The actor API exposes many lifecycle hooks that the actor implementation can ove
 ***
 These are the rules in Akka.NET for message sends:
 
-At-most-once delivery, i.e. no guaranteed delivery.
+**At-most-once delivery, i.e. no guaranteed delivery**.
 Message ordering is maintained per sender, receiver pair.
 
 When it comes to describing the semantics of a delivery mechanism, there are three basic categories:
