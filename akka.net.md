@@ -3,6 +3,30 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Stopping actors
+Termination of an actor proceeds in two steps: first the actor suspends its mailbox processing and sends a stop command to all its children, then it keeps processing the internal termination notifications from its children until the last one is gone, finally terminating itself (invoking PostStop, dumping mailbox, publishing Terminated on the DeathWatch, telling its supervisor). This procedure ensures that actor system sub-trees terminate in an orderly fashion, propagating the stop command to the leaves and collecting their confirmation back to the stopped supervisor. **If one of the actors does not respond (i.e. processing a message for extended periods of time and therefore not receiving the stop command), this whole process will be stuck.**
+
+```
+public class MyStoppingActor : ReceiveActor
+{
+    private IActorRef child;
+
+    public MyStoppingActor()
+    {
+        Receive<string>(s => s.Equals("interrupt-child"), msg =>
+        {
+            Context.Stop(child);
+        });
+
+        Receive<string>(s => s.Equals("done"), msg =>
+        {
+            Context.Stop(Self);
+        });
+    }
+}
+```
+
+***
 ### Reply to messages
 If you want to have a handle for replying to a message, you can use Sender, which gives you an IActorRef. You can reply by sending to that IActorRef with Sender.Tell(replyMsg, Self). You can also store the IActorRef for replying later, or passing on to other actors. If there is no sender (a message was sent without an actor or task context) then the sender defaults to a 'dead-letter' actor ref.
 ```
