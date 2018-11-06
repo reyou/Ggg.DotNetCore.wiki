@@ -5,6 +5,10 @@
 ***
 If an exception is thrown while a message is being processed (i.e. taken out of its mailbox and handed over to the current behavior), then this message will be lost. **It is important to understand that it is not put back on the mailbox. So if you want to retry processing of a message, you need to deal with it yourself by catching the exception and retry your flow.** Make sure that you put a bound on the number of retries since you don't want a system to **livelock** (so consuming a lot of cpu cycles without making progress).
 
+If an exception is thrown while a message is being processed, **nothing happens to the mailbox**. **If the actor is restarted, the same mailbox will be there**. So all messages on that mailbox will be there as well.
+
+**If code within an actor throws an exception**, that actor is suspended and the supervision process is started (see Supervision and Monitoring). Depending on the supervisor’s decision the actor is resumed (as if nothing happened), restarted (wiping out its internal state and starting from scratch) or terminated.
+
 A livelock is similar to a deadlock, except that the **states of the processes involved in the livelock constantly change with regard to one another, none progressing.** Livelock is a special case of resource starvation; the general definition only states that a specific process is not progressing. 
 
 As a **real-world example**, livelock occurs when two people meet in a narrow corridor, and each tries to be polite by moving aside to let the other pass, but they end up swaying from side to side without making any progress because they always both move the same way at the same time.
