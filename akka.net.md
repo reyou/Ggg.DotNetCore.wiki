@@ -3,6 +3,16 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Killing an Actor
+You can kill an actor by sending a Kill message. This will cause the actor to throw a **ActorKilledException**, triggering a failure. The actor will suspend operation and **its supervisor will be asked how to handle the failure**, which may mean resuming the actor, restarting it or terminating it completely. See What Supervision Means for more information.
+
+Use Kill like this:
+
+```
+// kill the 'victim' actor
+victim.Tell(Akka.Actor.Kill.Instance, ActorRef.NoSender);
+```
+
 ### Stopping actors
 Termination of an actor proceeds in two steps: first the actor suspends its mailbox processing and sends a stop command to all its children, then it keeps processing the internal termination notifications from its children until the last one is gone, finally terminating itself (invoking PostStop, dumping mailbox, publishing Terminated on the DeathWatch, telling its supervisor). This procedure ensures that actor system sub-trees terminate in an orderly fashion, propagating the stop command to the leaves and collecting their confirmation back to the stopped supervisor. **If one of the actors does not respond (i.e. processing a message for extended periods of time and therefore not receiving the stop command), this whole process will be stuck.**
 
