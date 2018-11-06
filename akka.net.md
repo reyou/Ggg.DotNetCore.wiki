@@ -3,6 +3,37 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+### Reply to messages
+If you want to have a handle for replying to a message, you can use Sender, which gives you an IActorRef. You can reply by sending to that IActorRef with Sender.Tell(replyMsg, Self). You can also store the IActorRef for replying later, or passing on to other actors. If there is no sender (a message was sent without an actor or task context) then the sender defaults to a 'dead-letter' actor ref.
+```
+Receive<string>(() => 
+{
+    var result = calculateResult();
+
+    // do not forget the second argument!
+    Sender.Tell(result, Self);
+})
+```
+***
+### Unmatched messages
+If the actor receives a message for which no handler matches, the unhandled message is published to the EventStream wrapped in an UnhandledMessage. To change this behavior override Unhandled(object message)
+```
+protected override void Unhandled(object message)
+{
+  //Do something with the message.
+}
+```
+### Receive messages
+To receive a message you should create a Receive handler in a constructor.
+```
+Receive<string>(ms => Console.WriteLine("Received message: " + msg));
+```
+Note that `Receive<object>(Action<object> handler)` behaves the same as `ReceiveAny()` as it catches all messages. These two are equivalent:
+```
+ReceiveAny(o => Console.WriteLine("Received object: " + o);
+Receive<object>(0 => Console.WriteLine("Received object: " + o);
+```
+
 ### Send messages
 Messages are sent to an Actor through one of the following methods.
 
