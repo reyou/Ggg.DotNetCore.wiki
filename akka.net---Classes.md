@@ -2,6 +2,30 @@
 ***
 https://getakka.net/api/index.html
 ***
+### Class Receive​Timeout
+https://getakka.net/articles/actors/receive-actor-api.html#receive-timeout  
+
+This message is sent to an actor that has set a receive timeout, either 
+by calling Set​Receive​Timeout(Nullable<Time​Span>) or Set​Receive​Timeout(Nullable<Time​Span>) 
+and **no message has been sent to the actor during the specified amount of time**.
+
+```
+public MyActor()
+        {
+            Receive<string>(s => s.Equals("Hello"), msg =>
+            {
+                Context.SetReceiveTimeout(TimeSpan.FromMilliseconds(100));
+            });
+
+            Receive<ReceiveTimeout>(msg =>
+            {
+                Context.SetReceiveTimeout(null);
+                throw new Exception("Receive timed out");
+            });
+        }
+```
+
+***
 ### Context.Watch
 https://getakka.net/articles/actors/receive-actor-api.html#lifecycle-monitoring-aka-deathwatch  
 
