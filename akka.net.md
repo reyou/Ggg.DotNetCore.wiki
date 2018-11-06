@@ -3,6 +3,15 @@
 * https://getakka.net/
 * https://en.wikipedia.org/wiki/Actor_model
 ***
+If an exception is thrown while a message is being processed (i.e. taken out of its mailbox and handed over to the current behavior), then this message will be lost. **It is important to understand that it is not put back on the mailbox. So if you want to retry processing of a message, you need to deal with it yourself by catching the exception and retry your flow.** Make sure that you put a bound on the number of retries since you don't want a system to **livelock** (so consuming a lot of cpu cycles without making progress).
+
+A livelock is similar to a deadlock, except that the **states of the processes involved in the livelock constantly change with regard to one another, none progressing.** Livelock is a special case of resource starvation; the general definition only states that a specific process is not progressing. 
+
+As a **real-world example**, livelock occurs when two people meet in a narrow corridor, and each tries to be polite by moving aside to let the other pass, but they end up swaying from side to side without making any progress because they always both move the same way at the same time.
+
+https://en.wikibooks.org/wiki/Operating_System_Design/Concurrency/Livelock  
+
+***
 ### Killing an Actor
 You can kill an actor by sending a Kill message. This will cause the actor to throw a **ActorKilledException**, triggering a failure. The actor will suspend operation and **its supervisor will be asked how to handle the failure**, which may mean resuming the actor, restarting it or terminating it completely. See What Supervision Means for more information.
 
