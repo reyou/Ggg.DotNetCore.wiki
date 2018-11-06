@@ -25,7 +25,14 @@ public class MyStoppingActor : ReceiveActor
     }
 }
 ```
+### PoisonPill
+You can also send an actor the Akka.Actor.PoisonPill message, which will stop the actor when the message is processed. PoisonPill is enqueued as ordinary messages and will be handled after messages that were already queued in the mailbox.
 
+Use it like this:
+
+```
+myActor.Tell(PoisonPill.Instance, Sender);
+```
 ***
 ### Reply to messages
 If you want to have a handle for replying to a message, you can use Sender, which gives you an IActorRef. You can reply by sending to that IActorRef with Sender.Tell(replyMsg, Self). You can also store the IActorRef for replying later, or passing on to other actors. If there is no sender (a message was sent without an actor or task context) then the sender defaults to a 'dead-letter' actor ref.
