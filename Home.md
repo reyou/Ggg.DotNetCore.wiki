@@ -1,3 +1,7 @@
+### RenderPartialAsync
+````
+await Html.RenderPartialAsync("/Views/ManagerHealth/PartialViews/ConfigurationView.cshtml", @Model);
+````
 ***
 ### Kestrel
 
