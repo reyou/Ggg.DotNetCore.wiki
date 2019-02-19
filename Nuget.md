@@ -1,5 +1,9 @@
 ### dotnet pack
 
+* Title:	dotnet nuget push command - .NET Core CLI | Microsoft Docs
+  * Url:	https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push?tabs=netcore2x
+
+
 ```
 # https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-pack?tabs=netcore2x
 $location = "C:\web\qqq\"
@@ -13,7 +17,8 @@ function CreateNugetPackage($location) {
 }
 function PushNugetPackage($location) {
     $nupkg = GetNupkgFile($location);
-    nuget push $nupkg.FullName $apiKey -Source $packageSource    
+    Write-Host "Pushing Nuget Package: $($nupkg.Name)"
+    dotnet nuget push $nupkg.FullName --api-key $apiKey --source $packageSource      
 }
 
 function GetNupkgFile($outputFolder) {
