@@ -1,3 +1,12 @@
+### Capturing Web Service Requests
+```
+$ netsh winhttp show proxy
+$ netsh winhttp set proxy 127.0.0.1:8888
+$ netsh winhttp reset proxy
+```
+
+***
+
 Go to `C:\Windows\System32\drivers\etc\hosts` and add following line;
 
 `127.0.0.1	localhost.yourwebsite.com`
