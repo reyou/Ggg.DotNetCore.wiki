@@ -1,3 +1,7 @@
+### Https
+```
+<client>; ssl2; ssl3; tls1.0; tls1.1; tls1.2
+```
 ### Capturing Web Service Requests
 ```
 $ netsh winhttp show proxy
